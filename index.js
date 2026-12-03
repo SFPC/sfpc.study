@@ -2443,7 +2443,7 @@ function parseBlockHTML(block, pageHTML, prevType) {
       }
       let h3Text = formatRichText(block['heading_3'].text)
       return pageHTML += `<h6>${h3Text}</h6>`
-    case 'image':F
+    case 'image':
       // For an image
       if(block['image']?.external?.url)
         return pageHTML += `<img src=${block['image'].external.url} />`
