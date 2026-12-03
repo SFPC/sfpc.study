@@ -1439,11 +1439,15 @@ app.get("/ecpc/login", async (req,res) => {
 app.get("/ecpc/electronic-art", async (req,res) => {
   res.redirect("https://sfpc.notion.site/ECPC-Electronic-Art-Archive-5087537f9932499ea8ddd3daf8c03c50")
 })
-
+app.get("/webzines", async (req, res) => {
+  res.redirect("https://webzines.sfpc.study");
+})
 app.get("/share/:slug", async (req,res) => {
   const response = await getDatabaseEntry("a87da8f70f0849108d84d9a2f3bdd0a2", {property:"Name", "title": {"equals":req.params.slug}})
   res.redirect(response.properties.URL.url)
 })
+
+
 
 app.get("/download/:filename", async (req,res) => {
   let file = "https://sfpcdn.nyc3.cdn.digitaloceanspaces.com/"+req.params.filename
@@ -2439,7 +2443,7 @@ function parseBlockHTML(block, pageHTML, prevType) {
       }
       let h3Text = formatRichText(block['heading_3'].text)
       return pageHTML += `<h6>${h3Text}</h6>`
-    case 'image':
+    case 'image':F
       // For an image
       if(block['image']?.external?.url)
         return pageHTML += `<img src=${block['image'].external.url} />`
